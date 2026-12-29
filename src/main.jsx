@@ -26,10 +26,3 @@ createRoot(document.getElementById("root")).render(
     </BrowserRouter>
   </StrictMode>,
 );
-
-// tuilo
-// auth token 2f6368ef49ef86b6cbde546290d89998
-// sid  ACe0702ae659f44dbf9259420fcfff956a
-
-// sid SK66f389929645441aa14ab678b70883b9
-// client secret  KZgjKNbDRpTPjsJ21HfOZey02kr65K3D
