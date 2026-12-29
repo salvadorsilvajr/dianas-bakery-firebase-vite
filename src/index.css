@@ -1,0 +1,62 @@
+@import url("https://fonts.googleapis.com/css2?family=Artifika&display=swap");
+/* font-family: artifiko, serif; */
+
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap");
+/* font-family: "Matemasie", sans-serif; */
+
+@import url("https://fonts.googleapis.com/css2?family=Artifika&family=Roboto+Slab:wght@100..900&display=swap");
+/* font-family: "Artifika", serif; */
+
+@import "tailwindcss";
+
+@theme {
+  --font-artifiko: "artifiko", "serif";
+  --font-Artifika: "Artifika", "serif";
+
+  --color-primary: #008ed5;
+  --color-secundary: #7f30c8;
+  --color-danger: #f00e0e;
+  --color-warning: #f6fa0c;
+  --default-ring-width: 3px;
+  --default-ring-color: var(--color-danger);
+  --some-color: #090909;
+}
+
+.Toastify__toast-container--top-center {
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+.Toastify__close-button > svg {
+  width: 24px;
+  height: 24px;
+  margin: 9px;
+  background-color: white;
+  color: red;
+  cursor: pointer;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-compatibility: textfield;
+}
+
+@media print {
+  @page {
+    size: A4; /* Or 'letter' */
+    margin: 15mm;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
