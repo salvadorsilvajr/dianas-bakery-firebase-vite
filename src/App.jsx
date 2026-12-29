@@ -75,8 +75,3 @@ function App() {
 }
 
 export default App;
-
-// whatsapp secret key
-// 7f8689540a98f1aec84dcda27cab5923
-// whatsapp ID
-// 1147266491339152
