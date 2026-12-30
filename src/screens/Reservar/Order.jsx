@@ -31,8 +31,6 @@ const Servicios = () => {
 
   const Folio = OrdersState.folio;
 
-  // console.log(OrdersState);
-
   const matchingClientes = clientes.filter((item) =>
     item.clienteName.toLowerCase().includes(cliente.toLowerCase()),
   );
@@ -54,7 +52,7 @@ const Servicios = () => {
     });
   }
 
-  console.log(match);
+  // console.log(match);
 
   const handleOnSubmit = (e) => {
     e.preventDefault();

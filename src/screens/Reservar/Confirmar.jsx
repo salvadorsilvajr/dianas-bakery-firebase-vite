@@ -31,7 +31,13 @@ const Confirmar = () => {
     grandTotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
   }
 
-  console.log(cliente);
+  // console.log(cliente);
+  const formattedDate = new Date(fecha).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+  // console.log(formattedDate);
 
   useEffect(() => {
     if (!items) {
@@ -75,7 +81,7 @@ const Confirmar = () => {
               <span>Folio: {Folio}</span>
             </div>
             <div className="text-center">
-              <span>Fecha : {fecha}</span>
+              <span>{formattedDate}</span>
             </div>
             <div className="flex flex-col">
               <div className=" px-3 pb-4">

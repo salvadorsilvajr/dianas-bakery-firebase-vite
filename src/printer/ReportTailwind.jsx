@@ -7,12 +7,18 @@ export default function ReportTailwind(data) {
   const items = data.forma.items || [];
   const folio = data.forma.Folio || 0;
   const fecha = data.forma.fecha || "";
-  const clienteName = data.forma.cliente.clienteName || "";
-  const address = data.forma.cliente.address || "";
+  const clienteName = data.forma.cliente ? data.forma.cliente.clienteName : "";
+  const address = data.forma.cliente ? data.forma.cliente.address : "";
 
   const handlePopupPrint = () => {
     // Convert relative Vite/Webpack logo path into an absolute URL so the Blob window can find it
     const absoluteLogoUrl = new URL(logo, window.location.origin).href;
+
+    const formattedDate = new Date(fecha).toLocaleDateString("en-US", {
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+    });
 
     // Calculate grand total
     const grandTotal = items.reduce(
@@ -66,7 +72,7 @@ export default function ReportTailwind(data) {
                   <h3>${address}</h3>
                   <h3>Folio : ${folio} </h3>
                 </div>
-                <p class="text-xs text-gray-500">Date: ${fecha}</p>
+                <p class="text-xs text-gray-500">Fecha: ${formattedDate}</p>
               </div>
             </div>
             <div class"flex justify-between">
