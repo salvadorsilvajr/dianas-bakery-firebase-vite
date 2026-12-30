@@ -20,21 +20,24 @@ const Servicios = () => {
   const [partialMatches, setPartialMatches] = useState({});
   const [items, setItems] = useState(tipoDePan);
   const [cliente, setCliente] = useState("");
+  const [selectedDate, setSelectedDate] = useState("");
   const [formData, setFormData] = useState({
     Order: "",
   });
+  const { Order } = formData;
 
   const clientes = ClientesState.items;
   // console.log(clientes);
 
   const Folio = OrdersState.folio;
 
-  const { Order } = formData;
   // console.log(OrdersState);
 
   const matchingClientes = clientes.filter((item) =>
     item.clienteName.toLowerCase().includes(cliente.toLowerCase()),
   );
+
+  // console.log(matchingClientes);
 
   const handleItems = (id, newValue) => {
     setItems((prev) =>
@@ -51,6 +54,8 @@ const Servicios = () => {
     });
   }
 
+  console.log(match);
+
   const handleOnSubmit = (e) => {
     e.preventDefault();
     if (!match) return toast.error("Favor de seleccionar el Cliente");
@@ -60,13 +65,17 @@ const Servicios = () => {
 
     dispatchOrders({
       type: "ADD_MYORDER",
-      payload: { Order: { cliente: match, items: selectItems } },
+      payload: {
+        Order: { cliente: match, items: selectItems, fecha: selectedDate },
+      },
     });
     console.log(Order);
     navigate("/menu/confirmar");
   };
 
   const handleCustomer = (item) => {
+    setItems(tipoDePan);
+    // console.log(item);
     setMatch(item);
     setCliente("");
   };
@@ -110,6 +119,20 @@ const Servicios = () => {
           </Fonts>
           <span>Folio: {Folio}</span>
         </div>
+        <div className="w-6/8 mb-3 mx-auto text-center">
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Fecha
+          </label>
+          <input
+            type="date"
+            name="selectedDate"
+            required
+            min={new Date().toISOString().split("T")[0]}
+            value={selectedDate}
+            onChange={(e) => setSelectedDate(e.target.value)}
+            className="rounded-lg border border-gray-300 px-10 py-2 ml-5 text-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          />
+        </div>
         <div className="flex flex-col">
           <div className=" px-3 pb-4">
             <ul>
@@ -145,7 +168,7 @@ const Servicios = () => {
                   ) : match ? (
                     <div className="w-7/8 h-10 bg-secundary/50  rounded-md ">
                       <Fonts color="white" tamano="subtitle" font="artifiko">
-                        {match.name}
+                        {match.clienteName}
                       </Fonts>
                     </div>
                   ) : (

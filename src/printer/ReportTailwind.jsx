@@ -6,6 +6,9 @@ export default function ReportTailwind(data) {
   // Fallback in case data or items isn't loaded yet
   const items = data.forma.items || [];
   const folio = data.forma.Folio || 0;
+  const fecha = data.forma.fecha || "";
+  const clienteName = data.forma.cliente.clienteName || "";
+  const address = data.forma.cliente.address || "";
 
   const handlePopupPrint = () => {
     // Convert relative Vite/Webpack logo path into an absolute URL so the Blob window can find it
@@ -58,12 +61,17 @@ export default function ReportTailwind(data) {
               <img id="report-logo" src="${absoluteLogoUrl}" alt="Logo" class="h-14 w-auto object-contain" />
               <div>
                 <h1 class="text-2xl font-bold uppercase tracking-wide text-gray-900">Diana's Bakery # 2</h1>
-                <h3>Folio : ${folio} </h3>
-                <p class="text-xs text-gray-500">Date: ${new Date().toLocaleDateString()}</p>
+                 <h3 class="text-left text-lg font-bold uppercase tracking-wide text-gray-900">${clienteName}</h3>
+                <div class"flex flex-row justify-between">
+                  <h3>${address}</h3>
+                  <h3>Folio : ${folio} </h3>
+                </div>
+                <p class="text-xs text-gray-500">Date: ${fecha}</p>
               </div>
             </div>
-            <div class="text-right text-sm">
-              <p class="font-semibold">Total Items: ${items.length}</p>
+            <div class"flex justify-between">
+             
+              <p class="text-right text-sm font-semibold">Total Items: ${items.length}</p>
             </div>
           </header>
 

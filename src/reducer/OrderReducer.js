@@ -32,6 +32,7 @@ export const OrderReducer = (state, action) => {
           items: action.payload.Order.items,
           cliente: action.payload.Order.cliente,
           folio: action.payload.Order.Folio,
+          fecha: action.payload.fecha,
           status: "New",
         },
         // myOrder: [action.payload],

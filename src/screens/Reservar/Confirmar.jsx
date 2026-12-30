@@ -20,6 +20,9 @@ const Confirmar = () => {
   const [cliente, setCliente] = useState(
     OrdersState.myOrder ? OrdersState.myOrder.cliente : [],
   );
+  const [fecha, setFecha] = useState(
+    OrdersState.myOrder ? OrdersState.myOrder.fecha : "",
+  );
 
   const Folio = OrdersState.folio;
 
@@ -28,7 +31,7 @@ const Confirmar = () => {
     grandTotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
   }
 
-  // console.log(OrdersState);
+  console.log(cliente);
 
   useEffect(() => {
     if (!items) {
@@ -40,7 +43,7 @@ const Confirmar = () => {
     }
   }, [items]);
 
-  const forma = { cliente, items, Folio };
+  const forma = { cliente, items, Folio, fecha };
   console.log(forma);
 
   const handleOnSubmit = (e) => {
@@ -49,7 +52,7 @@ const Confirmar = () => {
     dispatchOrders({
       type: "ADD_ORDER",
       payload: {
-        Order: { cliente, items, Folio },
+        Order: { cliente, items, Folio, fecha },
       },
     });
     dispatchOrders({
@@ -71,6 +74,9 @@ const Confirmar = () => {
               </Fonts>
               <span>Folio: {Folio}</span>
             </div>
+            <div className="text-center">
+              <span>Fecha : {fecha}</span>
+            </div>
             <div className="flex flex-col">
               <div className=" px-3 pb-4">
                 {items && (
@@ -83,7 +89,7 @@ const Confirmar = () => {
                             tamano="subtitle"
                             font="artifiko"
                           >
-                            {cliente ? cliente.name : ""}
+                            {cliente ? cliente.clienteName : ""}
                           </Fonts>
                         </div>
                       </div>
